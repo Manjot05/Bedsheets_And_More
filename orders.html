@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | Bedsheets &amp; More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #FAF7F2 !important; cursor: auto !important; font-family: 'Outfit', sans-serif; }
+    #cursor-dot, #cursor-ring { display: none !important; }
+
+    #main-header { background: #1C1410 !important; box-shadow: 0 2px 20px rgba(0,0,0,.2); }
+    #main-header .logo-text { color: #FAF7F2; }
+    #main-header .nav-link span { color: rgba(250,247,242,.75); }
+    #main-header .nav-link:hover span, #main-header .nav-link.active span { color: #FAF7F2; }
+    #main-header .icon-btn { color: #FAF7F2; }
+
+    .orders-wrap { max-width: 1000px; margin: 0 auto; padding: 6rem 2rem 4rem; }
+    @media (max-width: 680px) { .orders-wrap { padding: 5rem 1rem 3rem; } }
+
+    .orders-page-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #E8D5BE;
+    }
+    .orders-page-header h1 {
+      font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700;
+      color: #1C1410; margin: 0;
+    }
+    .orders-page-header h1 span { color: #C2714F; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: #1C1410; color: #FAF7F2; border: none; border-radius: 50px;
+      padding: .65rem 1.4rem; font-family: 'Outfit', sans-serif; font-size: .85rem;
+      font-weight: 600; cursor: pointer; text-decoration: none; transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: #C2714F; transform: scale(1.03); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: transparent; color: #7A5C4A; border: 1.5px solid #E8D5BE; border-radius: 50px;
+      padding: .6rem 1.3rem; font-family: 'Outfit', sans-serif; font-size: .85rem;
+      font-weight: 600; cursor: pointer; text-decoration: none; transition: border-color .25s, color .25s, background .25s;
+    }
+    .btn-outline:hover { border-color: #C2714F; color: #C2714F; background: rgba(194,113,79,.05); }
+
+    /* Order Card */
+    .order-card {
+      background: #fff; border: 1px solid #E8D5BE; border-radius: 18px;
+      margin-bottom: 1.5rem; box-shadow: 0 4px 24px rgba(28,20,16,.06);
+      overflow: hidden; transition: box-shadow .25s;
+    }
+    .order-card:hover { box-shadow: 0 8px 36px rgba(28,20,16,.11); }
+
+    .order-card-header {
+      background: linear-gradient(135deg, #1C1410 0%, #3A2820 100%);
+      padding: 1.1rem 1.75rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .75rem;
+    }
+    .order-id-block { display: flex; flex-direction: column; gap: .15rem; }
+    .order-id-label { font-size: .68rem; font-weight: 600; color: rgba(250,247,242,.5); letter-spacing: .1em; text-transform: uppercase; }
+    .order-id-value { font-size: .88rem; font-weight: 700; color: #FAF7F2; letter-spacing: .03em; font-family: 'Outfit', monospace; }
+    .order-date { font-size: .78rem; color: rgba(250,247,242,.5); display: flex; align-items: center; gap: .4rem; }
+
+    .pay-badge {
+      display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .85rem;
+      border-radius: 50px; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    }
+    .pay-badge.paid    { background: rgba(46,125,82,.18); color: #2d7d46; border: 1px solid rgba(46,125,82,.3); }
+    .pay-badge.pending { background: rgba(194,113,79,.15); color: #C2714F; border: 1px solid rgba(194,113,79,.3); }
+    .pay-badge.verify  { background: rgba(33,150,243,.13); color: #1565C0; border: 1px solid rgba(33,150,243,.25); }
+    .pay-badge.cod     { background: rgba(28,20,16,.08); color: #FAF7F2; border: 1px solid rgba(250,247,242,.2); }
+
+    .order-card-body { padding: 1.5rem 1.75rem; }
+
+    .order-meta-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin-bottom: 1.25rem;
+    }
+    @media (max-width: 560px) { .order-meta-row { grid-template-columns: 1fr; } }
+
+    .meta-block label {
+      display: block; font-size: .68rem; font-weight: 700; color: #7A5C4A;
+      letter-spacing: .09em; text-transform: uppercase; margin-bottom: .3rem;
+    }
+    .meta-block p { font-size: .88rem; color: #3A2820; margin: 0; line-height: 1.55; }
+    .meta-block .amount { font-size: 1.25rem; font-weight: 700; color: #C2714F; font-family: 'Playfair Display', serif; }
+
+    .utr-chip {
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(33,150,243,.08); border: 1px solid rgba(33,150,243,.2);
+      color: #1565C0; border-radius: 50px; padding: .22rem .75rem;
+      font-size: .72rem; font-weight: 600; letter-spacing: .04em;
+    }
+
+    .card-divider { height: 1px; background: #F4EDE2; margin: 1.25rem 0; }
+
+    .order-items-title {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      font-weight: 600; color: #1C1410; margin: 0 0 .85rem;
+    }
+    .order-items-table { width: 100%; border-collapse: collapse; }
+    .order-items-table thead tr { background: #FAF7F2; }
+    .order-items-table th {
+      font-size: .68rem; font-weight: 700; color: #7A5C4A; letter-spacing: .07em;
+      text-transform: uppercase; padding: .6rem .85rem; text-align: left; border-bottom: 1px solid #F4EDE2;
+    }
+    .order-items-table td {
+      font-size: .88rem; color: #3A2820; padding: .75rem .85rem;
+      border-bottom: 1px solid #F4EDE2; vertical-align: middle;
+    }
+    .order-items-table tr:last-child td { border-bottom: none; }
+    .order-items-table td.item-name { font-weight: 500; }
+    .order-items-table td.item-subtotal { font-weight: 700; color: #1C1410; }
+    .qty-pill {
+      display: inline-block; background: #F4EDE2; color: #7A5C4A;
+      font-weight: 600; font-size: .75rem; border-radius: 50px; padding: .15rem .6rem;
+    }
+
+    .order-card-footer {
+      background: #FAF7F2; border-top: 1px solid #F4EDE2;
+      padding: 1rem 1.75rem; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem;
+    }
+    .footer-total { font-size: .88rem; color: #7A5C4A; }
+    .footer-total strong { color: #1C1410; font-size: 1.05rem; }
+    .footer-method { display: flex; align-items: center; gap: .4rem; font-size: .8rem; color: #7A5C4A; }
+    .footer-method i { color: #C2714F; }
+
+    .btn-verify {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: #2d7d46; color: #fff; border: none; border-radius: 50px;
+      padding: .55rem 1.3rem; font-family: 'Outfit', sans-serif;
+      font-size: .82rem; font-weight: 700; cursor: pointer; transition: background .25s, transform .2s;
+    }
+    .btn-verify:hover { background: #1b5e20; transform: scale(1.03); }
+    .btn-verify:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* States */
+    .state-card {
+      background: #fff; border: 1px solid #E8D5BE; border-radius: 18px;
+      padding: 3.5rem 2rem; text-align: center;
+    }
+    .state-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .state-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #1C1410; margin: 0 0 .5rem; }
+    .state-card p  { font-size: .9rem; color: #7A5C4A; margin: 0 0 1.5rem; }
+    .state-card.error-state { border-color: rgba(192,57,43,.2); background: #fff8f7; }
+    .state-card.error-state .state-icon { color: #c0392b; }
+    .state-card.error-state h3 { color: #c0392b; }
+
+    /* Skeleton */
+    .skeleton-card { background: #fff; border: 1px solid #E8D5BE; border-radius: 18px; padding: 1.75rem; margin-bottom: 1.5rem; }
+    .skeleton-line {
+      background: linear-gradient(90deg, #F4EDE2 25%, #FAF7F2 50%, #F4EDE2 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
+      border-radius: 8px; height: 14px; margin-bottom: .75rem;
+    }
+    .skeleton-line.short  { width: 35%; }
+    .skeleton-line.medium { width: 65%; }
+    .skeleton-line.long   { width: 88%; }
+    .skeleton-line.tall   { height: 22px; width: 48%; }
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position:  200% 0; }
+    }
+
+    /* Responsive table */
+    @media (max-width: 560px) {
+      .order-items-table thead { display: none; }
+      .order-items-table tr { display: flex; flex-wrap: wrap; border-bottom: 1px solid #F4EDE2; padding: .5rem 0; }
+      .order-items-table tr:last-child { border-bottom: none; }
+      .order-items-table td { border: none; padding: .2rem .85rem; font-size: .82rem; }
+      .order-items-table td.item-name { flex: 0 0 100%; font-weight: 600; }
+      .order-items-table td.item-qty,
+      .order-items-table td.item-price,
+      .order-items-table td.item-subtotal { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html"><span class="logo-text">Bedsheets <em>&</em> More</span></a>
+    </div>
+    <nav id="main-nav">
+      <a href="index.html"    class="nav-link"><span>Home</span></a>
+      <a href="products.html" class="nav-link"><span>Shop</span></a>
+      <a href="orders.html"   class="nav-link active"><span>My Orders</span></a>
+    </nav>
+    <div class="header-actions">
+      <a href="login.html" class="icon-btn" title="My Account"><i class="fa fa-user"></i></a>
+      <button class="hamburger" id="hamburger"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="orders-wrap">
+  <div class="orders-page-header">
+    <h1>My <span>Orders</span></h1>
+    <div>
+      <a href="products.html" class="btn-outline">
+        <i class="fa fa-store"></i> Continue Shopping
+      </a>
+    </div>
+  </div>
+  <div id="ordersContainer">
+    <div class="skeleton-card" id="skeletonLoader">
+      <div class="skeleton-line tall"></div>
+      <div class="skeleton-line long"></div>
+      <div class="skeleton-line medium"></div>
+      <div class="skeleton-line short"></div>
+    </div>
+  </div>
+</main>
+
+<script src="orders.js"></script>
+</body>
+</html>

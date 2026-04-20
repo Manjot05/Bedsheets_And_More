@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exchange Policy | Bedsheets & More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: #FAF7F2; cursor: auto !important; }
+    #cursor-dot, #cursor-ring, #grain, #loader, #frame-progress { display: none !important; }
+
+    #site-nav {
+      position: sticky; top: 0; background: #1C1410;
+      box-shadow: 0 2px 20px rgba(0,0,0,.2);
+      z-index: 999; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 2rem; height: 64px;
+    }
+    #site-nav .nav-logo a { color: #FAF7F2; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; text-decoration: none; }
+    #site-nav .nav-logo a em { color: #C2714F; font-style: normal; }
+    #site-nav .nav-actions { display: flex; gap: .75rem; align-items: center; }
+    #site-nav .nav-btn { background: none; border: none; color: #FAF7F2; font-size: 1rem; cursor: pointer; padding: .5rem; text-decoration: none; }
+    #site-nav .nav-btn:hover { color: #C2714F; }
+
+    .policy-hero {
+      background: linear-gradient(135deg, #1C1410 0%, #3A2218 100%);
+      color: #FAF7F2; padding: 4rem 2rem 3rem; text-align: center;
+    }
+    .policy-hero .icon { font-size: 3rem; color: #C2714F; margin-bottom: 1rem; }
+    .policy-hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; margin: 0 0 .5rem;
+    }
+    .policy-hero p { font-family: 'DM Sans', sans-serif; color: rgba(250,247,242,.65); font-size: .95rem; margin: 0; }
+
+    .policy-body {
+      max-width: 820px; margin: 0 auto; padding: 3rem 2rem 5rem;
+      font-family: 'DM Sans', sans-serif; color: #3A2218; line-height: 1.8;
+    }
+
+    .policy-card {
+      background: #fff; border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(60,30,10,.06);
+      padding: 2rem 2.25rem; margin-bottom: 1.5rem;
+      border-left: 4px solid #C2714F;
+    }
+    .policy-card h2 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600;
+      color: #1C1410; margin: 0 0 1rem; display: flex; align-items: center; gap: .6rem;
+    }
+    .policy-card h2 i { color: #C2714F; font-size: 1.1rem; }
+    .policy-card p, .policy-card li { font-size: .92rem; color: #5C3D2A; margin-bottom: .6rem; }
+    .policy-card ul { padding-left: 1.25rem; margin: .5rem 0; }
+    .policy-card li { margin-bottom: .4rem; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 560px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-box {
+      border-radius: 10px; padding: 1.25rem;
+      border: 1.5px solid #E8DED6;
+    }
+    .cmp-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; margin: 0 0 .75rem; color: #1C1410; }
+    .cmp-box ul { padding-left: 1.1rem; margin: 0; }
+    .cmp-box li { font-size: .85rem; color: #5C3D2A; margin-bottom: .35rem; }
+    .cmp-box.green { border-color: #A5D6A7; background: #F1F8F1; }
+    .cmp-box.green h3 { color: #2E7D32; }
+    .cmp-box.red { border-color: #EF9A9A; background: #FFF5F5; }
+    .cmp-box.red h3 { color: #C62828; }
+
+    .steps { list-style: none; padding: 0; margin: 1rem 0 0; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: .75rem 0; border-bottom: 1px solid #F0EBE3;
+      font-size: .92rem; color: #5C3D2A;
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before {
+      content: counter(step);
+      background: #C2714F; color: #fff;
+      min-width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    .highlight-box {
+      background: #FFF8F4;
+      border: 1.5px dashed #C2714F;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      font-size: .88rem;
+      color: #7A3F20;
+    }
+    .highlight-box strong { color: #C2714F; }
+
+    .back-bar { text-align: center; margin-top: 2rem; }
+    .back-bar a {
+      display: inline-flex; align-items: center; gap: .5rem; color: #C2714F;
+      font-size: .9rem; text-decoration: none; font-weight: 500;
+      border: 1.5px solid #C2714F; padding: .55rem 1.4rem; border-radius: 40px;
+      transition: background .2s, color .2s; margin: .25rem;
+    }
+    .back-bar a:hover { background: #C2714F; color: #fff; }
+
+    footer.policy-footer {
+      background: #1C1410; color: rgba(250,247,242,.5);
+      text-align: center; padding: 1.5rem; font-size: .8rem; font-family: 'DM Sans', sans-serif;
+    }
+    footer.policy-footer a { color: #C2714F; text-decoration: none; margin: 0 .4rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav">
+  <div class="nav-logo"><a href="index.html">B<em>&</em>M</a></div>
+  <div class="nav-actions">
+    <a href="index.html" class="nav-btn"><i class="fa fa-home"></i></a>
+    <a href="products.html" class="nav-btn"><i class="fa fa-shopping-bag"></i></a>
+    <a href="login.html" class="nav-btn"><i class="fa fa-user"></i></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="policy-hero">
+  <div class="icon"><i class="fa fa-exchange-alt"></i></div>
+  <h1>Exchange Policy</h1>
+  <p>Changed your mind? Swap for a different size, colour, or product</p>
+</div>
+
+<!-- BODY -->
+<div class="policy-body">
+
+  <div class="policy-card">
+    <h2><i class="fa fa-info-circle"></i> Exchange Overview</h2>
+    <p>We want you to love every product you receive. If your bedsheet, pillow, or dohar isn't quite right, we make it easy to exchange for something better within <strong>7 days of delivery</strong>.</p>
+    <div class="highlight-box">
+      <strong>Free Exchange:</strong> Your first exchange on each order is completely free of charge. We'll arrange pickup and re-delivery at no cost to you.
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <h2><i class="fa fa-list"></i> What Can Be Exchanged</h2>
+    <div class="compare-grid">
+      <div class="cmp-box green">
+        <h3><i class="fa fa-check-circle"></i> Eligible</h3>
+        <ul>
+          <li>Wrong size (e.g., got King, wanted Queen)</li>
+          <li>Different colour variant of same product</li>
+          <li>Defective item (exchange or refund)</li>
+          <li>Unopened items in original packaging</li>
+          <li>Wrong product delivered</li>
+        </ul>
+      </div>
+      <div class="cmp-box red">
+        <h3><i class="fa fa-times-circle"></i> Not Eligible</h3>
+        <ul>
+          <li>Washed or used items</li>
+          <li>Items without tags/packaging</li>
+          <li>Pillow covers (hygiene reasons)</li>
+          <li>Exchange after 7 days of delivery</li>
+          <li>Items purchased during sale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="policy-card">
+    <h2><i class="fa fa-list-ol"></i> How to Request an Exchange</h2>
+    <ol class="steps">
+      <li>Log in and go to <a href="orders.html" style="color:#C2714F;">My Orders</a>.</li>
+      <li>Click <strong>"Request Exchange"</strong> next to the item you want to swap.</li>
+      <li>Select the reason and the new product/size/colour you want.</li>
+      <li>We'll confirm availability and approve within 1–2 business days.</li>
+      <li>Keep the item ready — our pickup agent will collect it from your address.</li>
+      <li>Your replacement will be dispatched within 2–3 business days of pickup.</li>
+    </ol>
+  </div>
+
+  <div class="policy-card">
+    <h2><i class="fa fa-rupee-sign"></i> Price Difference</h2>
+    <ul>
+      <li>If the new item is the <strong>same price</strong> — no extra charges.</li>
+      <li>If the new item is <strong>higher priced</strong> — you pay the difference via UPI/online transfer.</li>
+      <li>If the new item is <strong>lower priced</strong> — the difference is refunded as store credit.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <h2><i class="fa fa-truck"></i> Exchange Shipping</h2>
+    <ul>
+      <li><strong>First exchange per order:</strong> Free pickup and re-delivery.</li>
+      <li><strong>Second exchange onwards:</strong> ₹79 logistics fee applies.</li>
+      <li>Exchange deliveries typically take 4–7 business days after pickup.</li>
+    </ul>
+  </div>
+
+  <div class="policy-card">
+    <h2><i class="fa fa-phone"></i> Contact Us</h2>
+    <p>For exchange queries or if the online process doesn't work for your case:</p>
+    <ul>
+      <li><strong>WhatsApp:</strong> +91 83849 13593</li>
+      <li><strong>Hours:</strong> Mon–Sat, 10 AM – 6 PM</li>
+    </ul>
+  </div>
+
+  <div class="back-bar">
+    <a href="index.html"><i class="fa fa-arrow-left"></i> Back to Home</a>
+    <a href="return.html"><i class="fa fa-undo"></i> Return Policy</a>
+    <a href="products.html"><i class="fa fa-shopping-bag"></i> Shop Now</a>
+  </div>
+
+</div>
+
+<footer class="policy-footer">
+  © 2026 Bedsheets and More. &nbsp;
+  <a href="shipping.html">Shipping</a> ·
+  <a href="return.html">Returns</a> ·
+  <a href="exchange.html">Exchanges</a>
+</footer>
+
+</body>
+</html>

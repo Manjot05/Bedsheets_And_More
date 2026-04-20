@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Bedsheets & More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="products-extra.css">
+</head>
+<body>
+ 
+<div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="page-wipe"><div class="wipe-panel"></div><div class="wipe-panel"></div><div class="wipe-panel"></div></div>
+  <div id="loader"><div class="loader-inner"><div class="loader-logo">B<em>&</em>M</div><div class="loader-bar"><div class="loader-fill"></div></div><div class="loader-count" id="loaderCount">0</div></div></div>
+ 
+  <header id="main-header">
+    <div class="header-inner">
+      <div class="logo magnetic" data-strength="30"><a href="index.html"><span class="logo-text">Bedsheets <em>&</em> More</span></a></div>
+      <nav id="main-nav">
+        <a href="index.html" class="nav-link magnetic" data-strength="20"><span>Home</span></a>
+        <a href="products.html" class="nav-link magnetic active" data-strength="20"><span>Shop</span></a>
+        <a href="index.html#bestsellers" class="nav-link magnetic" data-strength="20"><span>Best Sellers</span></a>
+        <a href="index.html#about" class="nav-link magnetic" data-strength="20"><span>About</span></a>
+        <a href="index.html#contact" class="nav-link magnetic" data-strength="20"><span>Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="icon-btn magnetic" data-strength="25" id="accountBtn"><i class="fa fa-user"></i></a>
+        <button class="icon-btn magnetic cart-icon" data-strength="25" onclick="toggleCart()">
+          <i class="fa fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+ 
+  <!-- Shop Hero Banner -->
+  <div class="shop-hero">
+    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=80&fit=crop" alt="Shop Banner">
+    <div class="shop-hero-overlay">
+      <h1>Our Collection</h1>
+      <p>200+ premium home linen products for every home</p>
+    </div>
+  </div>
+ 
+  <section class="product-list">
+ 
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Search products..." oninput="filterProducts()">
+      <select id="categorySelect" onchange="filterProducts()">
+        <option value="all">All Categories</option>
+        <optgroup label="🛏️ Bed">
+          <option value="king">King Bedsheets</option>
+          <option value="queen">Queen Bedsheets</option>
+          <option value="fitted">Fitted Bedsheets</option>
+          <option value="pillows">Pillows</option>
+          <option value="dohars">Dohars</option>
+          <option value="comforters">Comforters</option>
+          <option value="blankets">Blankets</option>
+        </optgroup>
+        <optgroup label="🛁 Bath">
+          <option value="towels">Towels</option>
+        </optgroup>
+        <optgroup label="🏠 Home Furnishing">
+          <option value="tablerunners">Table Runners</option>
+          <option value="tablemats">Table Mats</option>
+        </optgroup>
+      </select>
+      <select id="sortSelect" onchange="filterProducts()">
+        <option value="default">Sort by</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+ 
+    <!-- ===== BED ===== -->
+    <div class="main-cat-group" id="group-bed">
+      <div class="main-cat-group-header">🛏️ Bed</div>
+ 
+      <div class="category-section" id="king">
+        <h2 class="cat-section-title">King Bedsheets</h2>
+        <div class="products" id="kingProducts" data-mongo-category="king"></div>
+      </div>
+ 
+      <div class="category-section" id="queen">
+        <h2 class="cat-section-title">Queen Bedsheets</h2>
+        <div class="products" id="queenProducts" data-mongo-category="queen"></div>
+      </div>
+ 
+      <div class="category-section" id="fitted">
+        <h2 class="cat-section-title">Fitted Bedsheets</h2>
+        <div class="products" id="fittedProducts" data-mongo-category="fitted"></div>
+      </div>
+ 
+      <div class="category-section" id="pillows">
+        <h2 class="cat-section-title">Pillows</h2>
+        <div class="products" id="pillowProducts" data-mongo-category="pillows"></div>
+      </div>
+ 
+      <div class="category-section" id="dohars">
+        <h2 class="cat-section-title">Dohars</h2>
+        <div class="products" id="doharProducts" data-mongo-category="dohars"></div>
+      </div>
+ 
+    </div>
+ 
+    <!-- ===== BATH ===== -->
+    <!-- ===== BATH ===== -->
+    <div class="main-cat-group" id="group-bath">
+      <div class="main-cat-group-header">🛁 Bath</div>
+      <div class="category-section" id="towels">
+        <h2 class="cat-section-title">Towels</h2>
+        <div class="products" id="towelProducts" data-mongo-category="towels"></div>
+      </div>
+    </div>
+
+    <!-- ===== HOME FURNISHING ===== -->
+    <div class="main-cat-group" id="group-furnishing">
+      <div class="main-cat-group-header">🏠 Home Furnishing</div>
+      <div class="category-section" id="tablemats">
+        <h2 class="cat-section-title">Table Mats</h2>
+        <div class="products" id="tablematProducts" data-mongo-category="tablemats"></div>
+      </div>
+    </div>
+ 
+  </section>
+ 
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="toggleCart()" class="close-cart">✕</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-total" id="cartTotal"></div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+ 
+  <!-- Add to Cart Popup Modal -->
+  <div class="popup-overlay" id="popupOverlay" onclick="closePopup()"></div>
+  <div class="cart-popup" id="cartPopup">
+    <div class="popup-tick">✓</div>
+    <h3 id="popupTitle">Added to Cart!</h3>
+    <p id="popupMsg">Your item has been added successfully.</p>
+    <div class="popup-product" id="popupProduct">
+      <div class="popup-info">
+        <strong id="popupName">Product Name</strong>
+        <span id="popupPrice">₹0</span>
+      </div>
+    </div>
+    <div class="popup-actions">
+      <button class="popup-continue" onclick="closePopup()">Continue Shopping</button>
+      <button class="popup-checkout" onclick="closePopup(); toggleCart()">View Cart</button>
+    </div>
+  </div>
+ 
+  <div class="toast" id="toast"></div>
+  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+ 
+  <footer>
+    <p>© 2026 Bedsheets and More. Crafted with ♥ in India.</p>
+  </footer>
+ 
+  <script src="products.js"></script>
+  <script src="stacked-cards.js"></script>
+  <script src="bm-animations.js"></script>
+</body>
+</html>
