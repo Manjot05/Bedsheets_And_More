@@ -378,6 +378,13 @@
      8. PAGE TRANSITIONS
   ───────────────────────────────────────── */
   function initPageTransitions() {
+    // Fix black screen on back button (bfcache)
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        document.body.style.transition = 'none';
+        document.body.style.opacity = '1';
+      }
+    });
     document.querySelectorAll('a[href]').forEach(link => {
       const href = link.getAttribute('href');
       if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('tel')) return;
